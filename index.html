@@ -109,6 +109,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--btn);box
 .follow .field:last-child{margin-bottom:0}
 .divider{height:1px;background:var(--line);margin:20px 0}
 .note{font-size:15px;background:var(--note);border-left:3px solid var(--note-line);padding:12px 14px;border-radius:0 var(--r-sm) var(--r-sm) 0;color:#5a4500;margin-top:12px}
+.consent-note{font-size:14px;line-height:1.45;color:var(--muted);margin:12px 0 0;max-width:560px}
 .linkbtn{background:none;border:0;padding:6px 0;color:var(--btn);font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 
 /* Errors */
@@ -255,6 +256,7 @@ footer.foot{text-align:center;font-size:13px;color:var(--muted);padding:0 20px 1
         <label class="pill"><input type="radio" name="contact_pref" value="Text" checked><span>Text message</span></label>
         <label class="pill"><input type="radio" name="contact_pref" value="Email"><span>Email</span></label>
       </div>
+      <p class="consent-note" data-if="contact_pref=Text">By choosing text messages, you agree to receive texts from Liberty Oral Surgery about your care, such as appointment reminders and follow-ups. Message and data rates may apply. Reply STOP to opt out.<input type="hidden" name="text_consent" value="By choosing text messages, you agree to receive texts from Liberty Oral Surgery about your care, such as appointment reminders and follow-ups. Message and data rates may apply. Reply STOP to opt out."></p>
     </fieldset>
     <div class="divider"></div>
     <div class="field" data-q="Reason for visit">
