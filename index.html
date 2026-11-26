@@ -62,8 +62,9 @@ main{flex:1;width:100%;max-width:720px;margin:0 auto;padding:24px 20px 140px}
 .opt-tag{font-weight:400;color:var(--muted);font-size:15px}
 .hint{display:block;font-size:15px;color:var(--muted);margin:-4px 0 10px}
 .row{display:grid;gap:14px}
+.row > .field{margin-bottom:0}
 @media(min-width:560px){.row-2{grid-template-columns:1fr 1fr}.row-3{grid-template-columns:2fr 2fr 1fr}.row-hw{grid-template-columns:1fr 1fr 1fr}}
-input[type=text],input[type=tel],input[type=number],input[type=date],select,textarea{
+input[type=text],input[type=tel],input[type=email],input[type=number],input[type=date],select,textarea{
   width:100%;min-height:50px;padding:12px 14px;border:1.5px solid var(--line-2);border-radius:var(--r-sm);background:#fff;font-size:17px;transition:border-color .15s,box-shadow .15s}
 textarea{min-height:96px;resize:vertical}
 select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235B6670' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
@@ -112,13 +113,13 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--btn);box
 
 /* Errors */
 .err-msg{display:flex;gap:6px;align-items:flex-start;color:var(--err);font-size:15px;font-weight:600;margin:8px 0 0}
-.has-err input[type=text],.has-err input[type=tel],.has-err input[type=number],.has-err select,.has-err textarea{border-color:var(--err)}
+.has-err input[type=text],.has-err input[type=tel],.has-err input[type=email],.has-err input[type=number],.has-err select,.has-err textarea{border-color:var(--err)}
 .has-err .pill span,.has-err .chip span{border-color:#F1A7A0}
 .has-err{scroll-margin-top:140px}
 .err-sum{background:var(--err-bg);border:1px solid #F5C2BC;color:var(--err);border-radius:var(--r-sm);padding:12px 16px;font-weight:600;margin-bottom:16px}
 /* Gentle first reminder (amber); turns red only if they try to continue again */
 .has-err.soft .err-msg{color:#B54708}
-.has-err.soft input[type=text],.has-err.soft input[type=tel],.has-err.soft input[type=number],.has-err.soft select,.has-err.soft textarea{border-color:#F79009}
+.has-err.soft input[type=text],.has-err.soft input[type=tel],.has-err.soft input[type=email],.has-err.soft input[type=number],.has-err.soft select,.has-err.soft textarea{border-color:#F79009}
 .has-err.soft .pill span,.has-err.soft .chip span{border-color:#FEC84B}
 .err-sum.soft{background:#FFFAEB;border-color:#FEDF89;color:#B54708}
 
@@ -240,6 +241,22 @@ footer.foot{text-align:center;font-size:13px;color:var(--muted);padding:0 20px 1
         </div>
       </div>
     </fieldset>
+    <div class="divider"></div>
+    <div class="field" style="margin-bottom:10px"><span class="lbl">Contact information</span>
+      <span class="hint">If you're filling this out for someone else, give the best way to reach them (or you) about their care.</span></div>
+    <div class="row row-2" style="margin-bottom:22px">
+      <div class="field" data-q="Mobile phone"><label class="sub-lbl" for="p_phone">Mobile phone</label><input type="tel" id="p_phone" name="patient_phone" inputmode="tel" autocomplete="tel-national" placeholder="(555) 555-5555" data-req data-phone data-err="Please enter a 10-digit phone number."></div>
+      <div class="field" data-q="Email"><label class="sub-lbl" for="p_email">Email</label><input type="email" id="p_email" name="patient_email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="name@example.com" data-req data-email data-err="Please enter a valid email address."></div>
+    </div>
+    <fieldset class="field" data-q="Preferred follow-up" data-req data-err="Please choose how we should follow up.">
+      <legend>How should we follow up with you?</legend>
+      <span class="hint">For appointment reminders and check-ins after your visit.</span>
+      <div class="seg">
+        <label class="pill"><input type="radio" name="contact_pref" value="Text" checked><span>Text message</span></label>
+        <label class="pill"><input type="radio" name="contact_pref" value="Email"><span>Email</span></label>
+      </div>
+    </fieldset>
+    <div class="divider"></div>
     <div class="field" data-q="Reason for visit">
       <label class="lbl" for="reason">What's the reason for this visit?</label>
       <span class="hint">A few words is plenty, e.g., "wisdom teeth consultation."</span>
@@ -506,6 +523,7 @@ footer.foot{text-align:center;font-size:13px;color:var(--muted);padding:0 20px 1
     <div class="tick"><svg width="34" height="28" viewBox="0 0 34 28" aria-hidden="true"><path d="M3 15l9 9L31 4" fill="none" stroke="#1A6B3C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
     <h2 tabindex="-1" id="doneTitle">Thank you!</h2>
     <p>Your health history has been sent to Liberty Oral Surgery. Our team will review it before your visit.</p>
+    <p id="doneVia"></p>
     <p class="hint">If anything changes before your appointment, just let us know when you arrive.</p>
     <p style="margin-top:20px"><button type="button" class="btn btn-ghost" onclick="location.reload()">Start the demo again</button></p>
   </div>
@@ -625,6 +643,7 @@ function filled(el){
     if(el.type==='checkbox') return el.checked;
     const v = el.value.trim(); if(!v) return false;
     if(el.hasAttribute('data-phone')) return v.replace(/\D/g,'').length===10;
+    if(el.hasAttribute('data-email')) return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
     return true;
   }
   return [...el.querySelectorAll('input,select,textarea')].some(i=> i.closest('[data-req]')===el && visible(i) && ((i.type==='radio'||i.type==='checkbox') ? i.checked : i.value.trim()));
@@ -744,6 +763,8 @@ function submit(){
   document.getElementById('debug').classList.remove('is-hidden'); // demo: always show what the practice would receive
   const first = vals('patient_first')[0];
   document.getElementById('doneTitle').textContent = first && vals('relationship')[0]==='Self' ? `Thank you, ${first}!` : 'Thank you!';
+  const via = vals('contact_pref')[0];
+  document.getElementById('doneVia').textContent = via==='Email' ? `We'll follow up by email at ${vals('patient_email')[0]}.` : `We'll follow up by text message at ${vals('patient_phone')[0]}.`;
   go(steps.length+1);
 }
 
