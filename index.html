@@ -445,13 +445,17 @@ footer.foot{text-align:center;font-size:13px;color:var(--muted);padding:0 20px 1
       <input type="text" id="ec_name" name="emergency_name" autocomplete="off" data-req data-err="Please enter a name.">
     </div>
     <div class="field" data-q="Emergency contact phone">
-      <label class="lbl" for="ec_cell">Best phone number</label>
-      <input type="tel" id="ec_cell" name="emergency_cell" inputmode="tel" placeholder="(555) 555-5555" data-req data-phone data-prefix="Cell:" data-err="Please enter a 10-digit phone number.">
-      <button type="button" class="linkbtn" id="addPhones">+ Add a home or work number</button>
+      <label class="lbl" for="ec_cell">Their mobile phone</label>
+      <input type="tel" id="ec_cell" name="emergency_cell" inputmode="tel" placeholder="(555) 555-5555" data-req data-phone data-prefix="Mobile:" data-err="Please enter a 10-digit phone number.">
+      <button type="button" class="linkbtn" id="addPhones">+ Add another number for this contact</button>
     </div>
-    <div class="row row-2 is-hidden" id="morePhones">
-      <div class="field" data-q="Home phone"><label class="lbl" for="ec_home">Home <span class="opt-tag">(optional)</span></label><input type="tel" id="ec_home" name="emergency_home" inputmode="tel" data-phone></div>
-      <div class="field" data-q="Work phone"><label class="lbl" for="ec_work">Work <span class="opt-tag">(optional)</span></label><input type="tel" id="ec_work" name="emergency_work" inputmode="tel" data-phone></div>
+    <div class="follow is-hidden" id="morePhones" style="margin-top:0">
+      <div class="field" style="margin-bottom:10px"><span class="lbl" id="morePhonesTitle">Other numbers for your emergency contact <span class="opt-tag">(optional)</span></span>
+        <span class="hint" style="margin-bottom:0">In case we can't reach them on their mobile. Fill in either or both.</span></div>
+      <div class="row row-2">
+        <div class="field" data-q="Contact home phone"><label class="sub-lbl" for="ec_home">Their home phone</label><input type="tel" id="ec_home" name="emergency_home" inputmode="tel" placeholder="(555) 555-5555" data-phone data-prefix="Home:"></div>
+        <div class="field" data-q="Contact work phone"><label class="sub-lbl" for="ec_work">Their work phone</label><input type="tel" id="ec_work" name="emergency_work" inputmode="tel" placeholder="(555) 555-5555" data-phone data-prefix="Work:"></div>
+      </div>
     </div>
   </div>
 
@@ -659,6 +663,11 @@ form.addEventListener('input', e=>{
 form.addEventListener('submit', e=>e.preventDefault());
 form.addEventListener('keydown', e=>{ if(e.key==='Enter' && e.target.tagName==='INPUT' && e.target.type!=='checkbox' && e.target.type!=='radio'){ e.preventDefault(); next.click(); }});
 document.getElementById('addPhones').onclick = e=>{ document.getElementById('morePhones').classList.remove('is-hidden'); e.target.remove(); document.getElementById('ec_home').focus(); };
+/* Use the emergency contact's name in the extra-numbers heading once it's typed */
+document.getElementById('ec_name').addEventListener('input', e=>{
+  const first = e.target.value.trim().split(/\s+/)[0];
+  document.getElementById('morePhonesTitle').firstChild.textContent = first ? `Other numbers for ${first} ` : 'Other numbers for your emergency contact ';
+});
 
 /* Validation */
 function visible(el){ const root = el.closest('.step'); for(let n=el; n && n!==root; n=n.parentElement){ if(n.classList.contains('is-hidden')) return false; } return true; }
