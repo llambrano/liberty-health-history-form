@@ -283,11 +283,10 @@ footer.foot{text-align:center;font-size:13px;color:var(--muted);padding:0 20px 1
 <section class="step is-hidden" data-title="General health" data-min="1">
   <div class="eyebrow">Step 2</div>
   <h2 tabindex="-1">Your general health</h2>
-  <p class="lede">Quick yes/no questions. We'll only ask for details when needed.</p>
+  <p class="lede">Your height and weight first, then a few quick yes/no questions.</p>
   <div class="card">
-    <div data-yn="good_health" data-label="Are you in good health?"></div>
     <fieldset class="field" data-q="Height & weight">
-      <legend>Height and weight</legend>
+      <legend><h3 style="display:inline">Height and weight</h3></legend>
       <span class="hint">Helps us dose anesthesia and medication safely. Estimates are fine.</span>
       <div class="row row-hw">
         <div><label class="sub-lbl" for="h_ft">Feet</label><select id="h_ft" name="height_ft" data-req data-err="Please enter height (feet)."><option value="">–</option><option>2 ft</option><option>3 ft</option><option>4 ft</option><option>5 ft</option><option>6 ft</option><option>7 ft</option></select></div>
@@ -295,23 +294,27 @@ footer.foot{text-align:center;font-size:13px;color:var(--muted);padding:0 20px 1
         <div><label class="sub-lbl" for="wt">Weight</label><div class="suffix" data-suffix="lb"><input type="text" id="wt" name="weight_lb" inputmode="numeric" pattern="[0-9]*" maxlength="3" placeholder="e.g., 160" data-digits data-req data-unit="lb" data-prefix="·" data-err="Please enter weight."></div></div>
       </div>
     </fieldset>
-    <div class="divider"></div>
+  </div>
+  <div class="card">
+    <h3 style="margin-bottom:16px">A few quick questions</h3>
+    <div data-yn="good_health" data-label="Are you in good health?"></div>
     <div data-yn="health_changes" data-label="Has your general health changed in the past year?"></div>
     <div data-yn="physician_care" data-label="Are you currently under a physician's care?"></div>
-    <div class="follow" data-if="physician_care=Yes">
+    <div class="follow" data-if="physician_care=Yes" style="margin-bottom:14px">
       <div class="field" data-q="Being treated for">
         <label class="lbl" for="phys_for">What are you being treated for?</label>
         <input type="text" id="phys_for" name="physician_treatment" data-req data-err="Please tell us what you're being treated for.">
       </div>
     </div>
-    <fieldset class="field" data-q="Last physician visit">
-        <legend>When did you last see a physician? <span class="opt-tag">(approximate is fine)</span></legend>
+    <div class="follow" style="margin:0 0 22px">
+      <fieldset class="field" data-q="Last physician visit">
+        <legend>When did you last see a physician? <span class="opt-tag">(optional, approximate is fine)</span></legend>
         <div class="row row-2">
           <div><label class="sub-lbl" for="lv_m">Month</label><select id="lv_m" name="last_visit_month"><option value="">Month</option><option>January</option><option>February</option><option>March</option><option>April</option><option>May</option><option>June</option><option>July</option><option>August</option><option>September</option><option>October</option><option>November</option><option>December</option></select></div>
           <div><label class="sub-lbl" for="lv_y">Year</label><select id="lv_y" name="last_visit_year" data-years><option value="">Year</option></select></div>
         </div>
       </fieldset>
-    <div class="divider"></div>
+    </div>
     <div data-yn="recent_hospital" data-label="In the past five years, have you had any illnesses, operations, or hospital stays?"></div>
     <div class="follow" data-if="recent_hospital=Yes">
       <div class="field" data-q="Illnesses / operations">
