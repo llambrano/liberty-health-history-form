@@ -268,8 +268,8 @@ footer.foot{text-align:center;font-size:13px;color:var(--muted);padding:0 20px 1
     <div class="divider"></div>
     <div class="field" data-q="Reason for visit">
       <label class="lbl" for="reason">What's the reason for this visit?</label>
-      <span class="hint">A few words is plenty, e.g., "wisdom teeth consultation."</span>
-      <textarea id="reason" name="visit_reason" rows="2" data-req data-err="Please tell us why you're visiting."></textarea>
+      <span class="hint">We've filled this in for you. Change it if it's something else.</span>
+      <textarea id="reason" name="visit_reason" rows="2" data-req data-err="Please tell us why you're visiting.">Wisdom Teeth Consultation</textarea>
     </div>
     <div class="field" data-q="Occupation">
       <label class="lbl" for="occ">Occupation <span class="opt-tag">(optional)</span></label>
@@ -791,6 +791,9 @@ document.getElementById('homeLink').addEventListener('click', e=>{
   if(cur>steps.length){ location.reload(); return; }
   returnToReview=false; go(0);
 });
+
+/* Reason for visit: defaults to "Wisdom Teeth Consultation"; a landing page can link with ?reason=... to set another */
+try{ const r = new URLSearchParams(location.search).get('reason'); if(r) document.getElementById('reason').value = r.slice(0,200); }catch(e){}
 
 refresh(); go(0);
 })();
