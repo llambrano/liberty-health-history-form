@@ -100,8 +100,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--btn);box
 .chip.none span{border-style:dashed}
 .chip.none input:checked + span{background:var(--ok-bg);border-color:var(--ok);border-style:solid;color:var(--ok)}
 .chip.none input:checked + span::before{background-color:var(--ok);border-color:var(--ok)}
-.all-no .chip:not(.none) span{color:var(--muted);background:#F7F9FB;border-color:var(--line)}
-.all-no .chip:not(.none) span::before{border-color:#9AA6B2;background-color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 2l6 6M8 2l-6 6' fill='none' stroke='%235B6670' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");background-size:10px}
+.all-no .chip:not(.none) span{color:var(--muted);background:#F7F9FB;border-color:var(--line);text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:#8A96A3}
 .chips-none{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
 .count{font-size:14px;font-weight:600;color:var(--btn);margin-left:6px}
 
