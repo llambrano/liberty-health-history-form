@@ -158,6 +158,12 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--btn);box
 /* Bottom nav */
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-top:1px solid var(--line);padding:12px 20px calc(12px + env(safe-area-inset-bottom))}
 .nav-in{max-width:680px;margin:0 auto;display:flex;gap:12px;align-items:center}
+@media(min-width:760px){
+  .nav{position:static;background:none;backdrop-filter:none;border-top:0;padding:0 20px 8px}
+  main{padding-bottom:24px;flex:none}
+  .nav.is-welcome .btn-primary{margin:0 auto}
+  footer.foot{padding-bottom:40px}
+}
 .btn{min-height:52px;padding:12px 24px;border-radius:var(--r-sm);border:1.5px solid transparent;font-weight:700;font-size:17px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .15s,border-color .15s}
 .btn-primary{background:var(--btn);color:#fff;flex:1}
 .btn-primary:hover{background:var(--btn-hover)}
@@ -535,14 +541,15 @@ footer.foot{text-align:center;font-size:13px;color:var(--muted);padding:0 20px 1
 </form>
 </main>
 
-<footer class="foot">Your answers are confidential and shared only with your care team.</footer>
-
 <nav class="nav" id="nav">
   <div class="nav-in">
     <button type="button" class="btn btn-ghost is-hidden" id="back"><svg width="10" height="16" viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2L2 8l6 6" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>Back</button>
     <button type="button" class="btn btn-primary" id="next">Get started</button>
   </div>
 </nav>
+
+<footer class="foot">Your answers are confidential and shared only with your care team.</footer>
+
 
 <script>
 (function(){
@@ -735,6 +742,7 @@ function go(i){
   if(sec.hasAttribute('data-review')) { buildReview(); returnToReview=false; }
   back.classList.toggle('is-hidden', i===0 || i>steps.length);
   document.getElementById('nav').classList.toggle('is-hidden', i>steps.length);
+  document.getElementById('nav').classList.toggle('is-welcome', i===0);
   next.textContent = i===0 ? 'Get started' : i===steps.length ? 'Submit health history' : returnToReview ? 'Save & back to review' : 'Continue';
   window.scrollTo({top:0});
   const h = sec.querySelector('h1,h2'); h && h.focus({preventScroll:true});
