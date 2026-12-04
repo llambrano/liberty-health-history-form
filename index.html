@@ -255,12 +255,13 @@ footer.foot{text-align:center;font-size:13px;color:var(--muted);padding:0 20px 1
       <div class="field" data-q="Mobile phone"><label class="sub-lbl" for="p_phone">Mobile phone</label><input type="tel" id="p_phone" name="patient_phone" inputmode="tel" autocomplete="tel-national" placeholder="(555) 555-5555" data-req data-phone data-err="Please enter a 10-digit phone number."></div>
       <div class="field" data-q="Email"><label class="sub-lbl" for="p_email">Email</label><input type="email" id="p_email" name="patient_email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="name@example.com" data-req data-email data-err="Please enter a valid email address."></div>
     </div>
-    <fieldset class="field" data-q="Preferred follow-up" data-req data-err="Please choose how we should follow up.">
-      <legend>How should we follow up with you?</legend>
-      <span class="hint">For appointment reminders and check-ins after your visit.</span>
-      <div class="seg">
-        <label class="pill"><input type="radio" name="contact_pref" value="Text" checked><span>Text message</span></label>
-        <label class="pill"><input type="radio" name="contact_pref" value="Email"><span>Email</span></label>
+    <fieldset class="field" data-q="Preferred follow-up" data-req data-err="Please choose at least one way to follow up.">
+      <legend>How can we follow up with you?</legend>
+      <span class="hint">Choose all that work for you. We'll use them for appointment reminders and check-ins after your visit.</span>
+      <div class="chips">
+        <label class="chip"><input type="checkbox" name="contact_pref" value="Text" checked><span>Text message</span></label>
+        <label class="chip"><input type="checkbox" name="contact_pref" value="Call"><span>Phone call</span></label>
+        <label class="chip"><input type="checkbox" name="contact_pref" value="Email"><span>Email</span></label>
       </div>
       <p class="consent-note" data-if="contact_pref=Text">By choosing text messages, you agree to receive texts from Liberty Oral Surgery about your care, such as appointment reminders and follow-ups. Message and data rates may apply. Reply STOP to opt out.<input type="hidden" name="text_consent" value="By choosing text messages, you agree to receive texts from Liberty Oral Surgery about your care, such as appointment reminders and follow-ups. Message and data rates may apply. Reply STOP to opt out."></p>
     </fieldset>
@@ -773,8 +774,11 @@ function submit(){
   document.getElementById('debug').classList.remove('is-hidden'); // demo: always show what the practice would receive
   const first = vals('patient_first')[0];
   document.getElementById('doneTitle').textContent = first && vals('relationship')[0]==='Self' ? `Thank you, ${first}!` : 'Thank you!';
-  const via = vals('contact_pref')[0];
-  document.getElementById('doneVia').textContent = via==='Email' ? `We'll follow up by email at ${vals('patient_email')[0]}.` : `We'll follow up by text message at ${vals('patient_phone')[0]}.`;
+  const via = vals('contact_pref'), parts = [];
+  const phoneWays = [via.includes('Text')&&'text', via.includes('Call')&&'phone call'].filter(Boolean);
+  if(phoneWays.length) parts.push(`by ${phoneWays.join(' or ')} at ${vals('patient_phone')[0]}`);
+  if(via.includes('Email')) parts.push(`by email at ${vals('patient_email')[0]}`);
+  document.getElementById('doneVia').textContent = parts.length ? `We'll follow up ${parts.join(', and ')}.` : '';
   go(steps.length+1);
 }
 
