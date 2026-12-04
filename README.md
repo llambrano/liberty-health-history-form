@@ -7,7 +7,7 @@ A working demo of the patient health history form, rebuilt from the paper form (
 ![Mobile screens](preview-mobile.png)
 
 ## What it does
-- 9 short steps with a progress bar and "steps left" countdown
+- 10 short steps with a progress bar and "steps left" countdown
 - Tap-to-answer Yes/No questions; follow-ups appear only when needed
 - Health conditions grouped by topic with a separate "None of these"
 - Gentle orange reminder for missed questions, red on a second try

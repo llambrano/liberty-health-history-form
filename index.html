@@ -117,6 +117,12 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--btn);box
 .divider{height:1px;background:var(--line);margin:20px 0}
 .note{font-size:15px;background:var(--note);border-left:3px solid var(--note-line);padding:12px 14px;border-radius:0 var(--r-sm) var(--r-sm) 0;color:#5a4500;margin-top:12px}
 .consent-note{font-size:14px;line-height:1.45;color:var(--muted);margin:12px 0 0;max-width:560px}
+.rep-list{display:grid;gap:10px;margin-bottom:6px}
+.rep-row{display:grid;gap:10px;align-items:end;padding:12px;background:#fff;border:1px solid var(--line);border-radius:var(--r-sm)}
+.rep-row .rep-cell{min-width:0}
+.rep-del{grid-column:1/-1;justify-self:end;background:none;border:0;color:var(--muted);font-size:14px;cursor:pointer;text-decoration:underline;padding:2px 0}
+.rep-del:hover{color:var(--err)}
+@media(max-width:600px){.rep-row{grid-template-columns:1fr!important}}
 .linkbtn{background:none;border:0;padding:6px 0;color:var(--btn);font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 
 /* Errors */
@@ -212,7 +218,7 @@ footer.foot{text-align:center;font-size:13px;color:var(--muted);padding:0 20px 1
     <p>Your mouth is connected to the rest of your body. Your health and medications can affect your treatment, so we ask every patient these questions before surgery.</p>
   </div>
   <div class="facts">
-    <div class="fact"><b>9</b><span>short steps</span></div>
+    <div class="fact"><b>10</b><span>short steps</span></div>
     <div class="fact"><b>Mostly</b><span>tap to answer</span></div>
     <div class="fact"><b>Review</b><span>before you send</span></div>
   </div>
@@ -358,9 +364,66 @@ footer.foot{text-align:center;font-size:13px;color:var(--muted);padding:0 20px 1
   </div>
 </section>
 
+<!-- ============ 4. ALLERGIES, MEDICATIONS & SURGERIES ============ -->
+<section class="step is-hidden" data-title="Allergies & medications" data-min="1">
+  <div class="eyebrow">Step 4</div>
+  <h2 tabindex="-1">Allergies, medications &amp; past surgeries</h2>
+  <p class="lede">So your surgeon can plan safe anesthesia and prescriptions.</p>
+  <div class="card">
+    <h3 style="margin-bottom:16px">Allergies &amp; anesthesia</h3>
+    <div data-yn="allergies" data-label="Do you have any allergies?" data-hint="Including medications, latex or foods."></div>
+    <div class="follow" data-if="allergies=Yes" style="margin:0 0 22px">
+      <div class="field rep" data-q="Allergies" data-rep="allergy" data-noun="allergy" data-max="5" data-cols="1fr 1fr" data-err="Please list at least one allergy." data-fields='[{"k": "name", "label": "Allergy", "ph": "e.g., Penicillin"}, {"k": "reaction", "label": "Reaction", "ph": "e.g., Hives"}]'>
+        <span class="lbl">List your allergies and the reaction you have</span>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div data-yn="anesthesia_reaction" data-label="Have you ever had a reaction to anesthesia (being put to sleep)?"></div>
+    <div class="follow" data-if="anesthesia_reaction=Yes" style="margin:0 0 22px">
+      <div class="field" data-q="Anesthesia reaction"><label class="lbl" for="anes_x">What was the reaction?</label><input type="text" id="anes_x" name="anesthesia_reaction_details" data-req data-err="Please describe the reaction."></div>
+    </div>
+    <div data-yn="local_anesthetic_reaction" data-label="Have you ever had a reaction to local anesthetics (numbing shots)?"></div>
+    <div class="follow" data-if="local_anesthetic_reaction=Yes" style="margin:0">
+      <div class="field" data-q="Local anesthetic reaction"><label class="lbl" for="local_x">What was the reaction?</label><input type="text" id="local_x" name="local_anesthetic_reaction_details" data-req data-err="Please describe the reaction."></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3 style="margin-bottom:16px">Medications</h3>
+    <div data-yn="medications" data-label="Do you take any medications?" data-hint="Include prescription, over-the-counter, herbal and vitamin supplements."></div>
+    <div class="follow" data-if="medications=Yes" style="margin:0">
+      <div class="field" data-q="Medication list" style="margin-bottom:14px">
+        <div class="chips"><label class="chip"><input type="checkbox" name="medication_list" value="Will bring medication list to visit"><span>I have a long list. I'll bring it to my visit.</span></label></div>
+      </div>
+      <div data-ifnot="medication_list=Will bring medication list to visit">
+        <div class="field rep" data-q="Medications" data-rep="medication" data-noun="medication" data-max="15" data-cols="1.6fr 1fr 1.2fr 1.6fr" data-err="Please list at least one medication." data-fields='[{"k": "name", "label": "Medication", "ph": "e.g., Lisinopril"}, {"k": "dose", "label": "Dose", "ph": "10 mg"}, {"k": "frequency", "label": "How often", "ph": "Daily"}, {"k": "reason", "label": "Reason for taking", "ph": "Blood pressure"}]'>
+          <span class="lbl">List your medications</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <h3 style="margin-bottom:16px">Past surgeries</h3>
+    <div data-yn="past_surgeries" data-label="Have you had any surgeries?"></div>
+    <div class="follow" data-if="past_surgeries=Yes" style="margin:0">
+      <div class="field rep" data-q="Past surgeries" data-rep="surgery" data-noun="surgery" data-max="10" data-cols="1fr 3fr" data-req-field="name" data-err="Please list at least one surgery." data-fields='[{"k": "year", "label": "Year", "ph": "e.g., 2019", "digits": 4}, {"k": "name", "label": "Surgery", "ph": "e.g., Knee surgery"}]'>
+        <span class="lbl">List your past surgeries</span>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <h3 style="margin-bottom:4px">Preferred pharmacy</h3>
+    <p class="hint" style="margin:0 0 14px">Where we should send any prescriptions.</p>
+    <div class="field" data-q="Pharmacy name"><label class="sub-lbl" for="ph_name">Pharmacy name</label><input type="text" id="ph_name" name="pharmacy_name" placeholder="e.g., Walgreens" data-req data-err="Please enter your pharmacy."></div>
+    <div class="row row-2">
+      <div class="field" data-q="Pharmacy location"><label class="sub-lbl" for="ph_loc">Location <span class="opt-tag">(optional)</span></label><input type="text" id="ph_loc" name="pharmacy_location" placeholder="City or street"></div>
+      <div class="field" data-q="Pharmacy phone"><label class="sub-lbl" for="ph_tel">Phone number <span class="opt-tag">(optional)</span></label><input type="tel" id="ph_tel" name="pharmacy_phone" inputmode="tel" placeholder="(555) 555-5555" data-phone></div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ 4. CONDITIONS 1 ============ -->
 <section class="step is-hidden" data-title="Health conditions (1 of 3)" data-min="1">
-  <div class="eyebrow">Step 4 · Health conditions 1 of 3</div>
+  <div class="eyebrow">Step 5 · Health conditions 1 of 3</div>
   <h2 tabindex="-1">Heart &amp; lungs</h2>
   <p class="lede">Tap anything you've <strong>ever had or have now</strong>. If none apply, tap "None of these."</p>
   <div class="card" data-chips="heart"></div>
@@ -386,7 +449,7 @@ footer.foot{text-align:center;font-size:13px;color:var(--muted);padding:0 20px 1
 
 <!-- ============ 5. CONDITIONS 2 ============ -->
 <section class="step is-hidden" data-title="Health conditions (2 of 3)" data-min="1">
-  <div class="eyebrow">Step 5 · Health conditions 2 of 3</div>
+  <div class="eyebrow">Step 6 · Health conditions 2 of 3</div>
   <h2 tabindex="-1">Blood, digestion &amp; metabolism</h2>
   <p class="lede">Tap anything you've ever had or have now.</p>
   <div class="card" data-chips="blood"></div>
@@ -395,7 +458,7 @@ footer.foot{text-align:center;font-size:13px;color:var(--muted);padding:0 20px 1
 
 <!-- ============ 6. CONDITIONS 3 ============ -->
 <section class="step is-hidden" data-title="Health conditions (3 of 3)" data-min="1">
-  <div class="eyebrow">Step 6 · Health conditions 3 of 3</div>
+  <div class="eyebrow">Step 7 · Health conditions 3 of 3</div>
   <h2 tabindex="-1">Almost through the list</h2>
   <p class="lede">Last set of conditions. Tap anything you've ever had or have now.</p>
   <div class="card" data-chips="neuro"></div>
@@ -405,7 +468,7 @@ footer.foot{text-align:center;font-size:13px;color:var(--muted);padding:0 20px 1
 
 <!-- ============ 7. FAMILY & PREGNANCY ============ -->
 <section class="step is-hidden" data-title="Family history" data-min="0.5">
-  <div class="eyebrow">Step 7</div>
+  <div class="eyebrow">Step 8</div>
   <h2 tabindex="-1">Family history &amp; pregnancy</h2>
   <p class="lede">Some conditions, like reactions to anesthesia, can run in families.</p>
   <div class="card" data-chips="family"></div>
@@ -434,7 +497,7 @@ footer.foot{text-align:center;font-size:13px;color:var(--muted);padding:0 20px 1
 
 <!-- ============ 8. CONTACT & PREFERENCES ============ -->
 <section class="step is-hidden" data-title="Contact & preferences" data-min="1.5">
-  <div class="eyebrow">Step 8</div>
+  <div class="eyebrow">Step 9</div>
   <h2 tabindex="-1">Emergency contact &amp; how we can help</h2>
   <p class="lede">So we know who to call, and how to explain your care in a way that works for you.</p>
   <div class="card">
@@ -583,10 +646,10 @@ const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','
 
 /* Build yes/no questions */
 document.querySelectorAll('[data-yn]').forEach(el=>{
-  const n = el.dataset.yn, l = el.dataset.label, opt = el.hasAttribute('data-optional'), info = el.dataset.info;
+  const n = el.dataset.yn, l = el.dataset.label, opt = el.hasAttribute('data-optional'), info = el.dataset.info, hint = el.dataset.hint;
   const tip = info ? `<button type="button" class="info-btn" aria-expanded="false" aria-controls="tip_${n}" aria-label="What does this question mean?">i</button>` : '';
   el.outerHTML = `<fieldset class="field yn-row" data-q="${esc(l)}" ${opt?'':'data-req'} data-err="Please choose Yes or No.">
-    <legend>${esc(l)}${opt?' <span class="opt-tag">(optional)</span>':''}${tip}</legend>
+    <legend>${esc(l)}${opt?' <span class="opt-tag">(optional)</span>':''}${tip}${hint?`<span class="hint" style="display:block;margin:4px 0 0;font-weight:400">${esc(hint)}</span>`:''}</legend>
     <div class="seg"><label class="pill"><input type="radio" name="${n}" value="Yes"><span>Yes</span></label><label class="pill"><input type="radio" name="${n}" value="No"><span>No</span></label></div>
     ${info?`<div class="info-pop" id="tip_${n}" role="note" hidden>${esc(info)}</div>`:''}
   </fieldset>`;
@@ -608,6 +671,30 @@ document.querySelectorAll('[data-chips]').forEach(card=>{
   </div>`;
 });
 
+/* Repeating rows (allergies, medications, surgeries): "+ Add another" up to a max */
+document.querySelectorAll('[data-rep]').forEach(box=>{
+  const key = box.dataset.rep, max = +box.dataset.max || 10, noun = box.dataset.noun;
+  const fields = JSON.parse(box.dataset.fields), reqField = box.dataset.reqField || fields[0].k;
+  const list = document.createElement('div'); list.className = 'rep-list'; box.appendChild(list);
+  const add = document.createElement('button'); add.type = 'button'; add.className = 'linkbtn'; add.textContent = `+ Add another ${noun}`; box.appendChild(add);
+  let n = 0;
+  const addRow = ()=>{
+    const i = ++n, first = list.children.length === 0;
+    const row = document.createElement('div'); row.className = 'rep-row'; row.style.gridTemplateColumns = box.dataset.cols;
+    row.innerHTML = fields.map(f=>{
+      const id = `${key}_${i}_${f.k}`, req = first && f.k===reqField ? `data-req data-err="${esc(box.dataset.err)}"` : '';
+      const num = f.digits ? `inputmode="numeric" maxlength="${f.digits}" data-digits` : '';
+      return `<div class="rep-cell"><label class="sub-lbl" for="${id}">${esc(f.label)}</label><input type="text" id="${id}" name="${id}" placeholder="${esc(f.ph||'')}" ${num} ${req}></div>`;
+    }).join('') + (first ? '' : `<button type="button" class="rep-del" aria-label="Remove this ${esc(noun)}">Remove</button>`);
+    list.appendChild(row);
+    add.classList.toggle('is-hidden', list.children.length >= max);
+    return row;
+  };
+  addRow();
+  add.addEventListener('click', ()=>{ addRow().querySelector('input').focus(); });
+  list.addEventListener('click', e=>{ if(e.target.classList.contains('rep-del')){ e.target.closest('.rep-row').remove(); add.classList.remove('is-hidden'); }});
+});
+
 /* Years for last-visit select */
 const yr = new Date().getFullYear();
 document.querySelectorAll('[data-years]').forEach(s=>{ for(let y=yr;y>=yr-15;y--) s.insertAdjacentHTML('beforeend',`<option>${y}</option>`); s.insertAdjacentHTML('beforeend','<option>Earlier</option>'); });
@@ -618,6 +705,10 @@ function refresh(){
   form.querySelectorAll('[data-if]').forEach(el=>{
     const [n,v] = el.dataset.if.split('=');
     el.classList.toggle('is-hidden', !vals(n).includes(v));
+  });
+  form.querySelectorAll('[data-ifnot]').forEach(el=>{
+    const [n,v] = el.dataset.ifnot.split('=');
+    el.classList.toggle('is-hidden', vals(n).includes(v));
   });
   form.querySelectorAll('[data-anyof]').forEach(el=>{
     const v = vals(el.dataset.anyof).filter(x=>x!=='None of these');
@@ -653,7 +744,7 @@ form.addEventListener('change', e=>{
 });
 form.addEventListener('input', e=>{
   const t = e.target;
-  if(t.hasAttribute('data-digits')) t.value = t.value.replace(/\D/g,'').slice(0,3);
+  if(t.hasAttribute('data-digits')) t.value = t.value.replace(/\D/g,'').slice(0, t.maxLength>0 ? t.maxLength : 3);
   if(t.hasAttribute('data-phone')){
     const d = t.value.replace(/\D/g,'').slice(0,10);
     t.value = d.length>6 ? `(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}` : d.length>3 ? `(${d.slice(0,3)}) ${d.slice(3)}` : d;
@@ -716,6 +807,7 @@ function validate(step){
 
 /* Review */
 function answerOf(q){
+  if(q.matches('[data-rep]')) return [...q.querySelectorAll('.rep-row')].map(r=>[...r.querySelectorAll('input')].map(i=>i.value.trim()).filter(Boolean).join(' · ')).filter(Boolean).join('; ');
   const out = [];
   q.querySelectorAll('input,select,textarea').forEach(i=>{
     if(i.closest('[data-q]')!==q || !visible(i)) return;
@@ -822,7 +914,10 @@ form.querySelectorAll('[data-req]').forEach(el=>{
   let lbl;
   if(el.matches('input,select,textarea')){ lbl = form.querySelector(`label[for="${el.id}"]`); el.setAttribute('aria-required','true'); }
   else lbl = el.querySelector(':scope > legend h3, :scope > legend, :scope > label.lbl, :scope > .lbl');
-  if(lbl && !lbl.querySelector('.req')) lbl.insertAdjacentHTML('beforeend','<span class="req" aria-hidden="true">*</span>');
+  if(lbl && !lbl.querySelector('.req')){
+    const star = '<span class="req" aria-hidden="true">*</span>', at = lbl.querySelector(':scope > .hint, :scope > .info-btn');
+    at ? at.insertAdjacentHTML('beforebegin', star) : lbl.insertAdjacentHTML('beforeend', star);
+  }
 });
 steps.forEach(st=>{ const l = st.querySelector('.lede'); if(l) l.insertAdjacentHTML('afterend','<p class="req-note"><span class="req" style="margin:0 3px 0 0">*</span>Required</p>'); });
 
