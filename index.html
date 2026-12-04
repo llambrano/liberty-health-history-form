@@ -59,11 +59,13 @@ main{flex:1;width:100%;max-width:720px;margin:0 auto;padding:24px 20px 140px}
 .field{margin:0 0 22px;padding:0;border:0;min-width:0}
 .field:last-child{margin-bottom:0}
 .field > legend,.field > label.lbl,.lbl{display:block;font-weight:600;color:var(--ink);margin-bottom:8px;padding:0;font-size:17px}
+.req{color:#C4320A;font-weight:700;margin-left:3px}
+.req-note{font-size:14px;color:var(--muted);margin:-8px 0 16px}
 .opt-tag{font-weight:400;color:var(--muted);font-size:15px}
 .hint{display:block;font-size:15px;color:var(--muted);margin:-4px 0 10px}
 .row{display:grid;gap:14px}
 .row > .field{margin-bottom:0}
-@media(min-width:560px){.row-2{grid-template-columns:1fr 1fr}.row-3{grid-template-columns:2fr 2fr 1fr}.row-hw{grid-template-columns:1fr 1fr 1fr}}
+@media(min-width:560px){.row-2{grid-template-columns:1fr 1fr}.row-3{grid-template-columns:2fr 2fr 1.5fr;align-items:end}.row-hw{grid-template-columns:1fr 1fr 1fr}}
 input[type=text],input[type=tel],input[type=email],input[type=number],input[type=date],select,textarea{
   width:100%;min-height:50px;padding:12px 14px;border:1.5px solid var(--line-2);border-radius:var(--r-sm);background:#fff;font-size:17px;transition:border-color .15s,box-shadow .15s}
 textarea{min-height:96px;resize:vertical}
@@ -232,7 +234,7 @@ footer.foot{text-align:center;font-size:13px;color:var(--muted);padding:0 20px 1
       <div class="row row-3">
         <div><label class="sub-lbl" for="p_first">First name</label><input type="text" id="p_first" name="patient_first" autocomplete="given-name" data-req data-err="Please enter the patient's first name."></div>
         <div><label class="sub-lbl" for="p_last">Last name</label><input type="text" id="p_last" name="patient_last" autocomplete="family-name" data-req data-err="Please enter the patient's last name."></div>
-        <div><label class="sub-lbl" for="p_mi">Middle initial</label><input type="text" id="p_mi" name="patient_mi" maxlength="1" autocomplete="additional-name"></div>
+        <div><label class="sub-lbl" for="p_mi">Middle initial <span class="opt-tag">(optional)</span></label><input type="text" id="p_mi" name="patient_mi" maxlength="1" autocomplete="additional-name"></div>
       </div>
     </fieldset>
     <fieldset class="field" data-q="Completed by" data-req data-err="Please tell us who is filling out this form.">
@@ -371,7 +373,7 @@ footer.foot{text-align:center;font-size:13px;color:var(--muted);padding:0 20px 1
         </div>
       </fieldset>
       <div class="field" data-if="smoke_type=Other" data-q="Other (smoking)">
-        <label class="lbl" for="smoke_o">What else?</label>
+        <label class="lbl" for="smoke_o">What else? <span class="opt-tag">(optional)</span></label>
         <input type="text" id="smoke_o" name="smoke_other" placeholder="e.g., vape">
       </div>
     </div>
@@ -790,6 +792,15 @@ function submit(){
 
 /* Warn before leaving mid-form */
 window.addEventListener('beforeunload', e=>{ if(cur>1 && cur<=steps.length){ e.preventDefault(); e.returnValue=''; }});
+
+/* Mark required questions with a red asterisk, and explain it once per step */
+form.querySelectorAll('[data-req]').forEach(el=>{
+  let lbl;
+  if(el.matches('input,select,textarea')){ lbl = form.querySelector(`label[for="${el.id}"]`); el.setAttribute('aria-required','true'); }
+  else lbl = el.querySelector(':scope > legend h3, :scope > legend, :scope > label.lbl, :scope > .lbl');
+  if(lbl && !lbl.querySelector('.req')) lbl.insertAdjacentHTML('beforeend','<span class="req" aria-hidden="true">*</span>');
+});
+steps.forEach(st=>{ const l = st.querySelector('.lede'); if(l) l.insertAdjacentHTML('afterend','<p class="req-note"><span class="req" style="margin:0 3px 0 0">*</span>Required</p>'); });
 
 /* Logo = back to the start (answers are kept; after submitting, starts a fresh form) */
 document.getElementById('homeLink').addEventListener('click', e=>{
